@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#012B29">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* evita que la web se muestre dentro de otra página (clickjacking) */if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
+<title>Cotizador · Crea tu Joya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Pantalla de acceso. El cotizador NO está en este archivo: el servidor
+     (Apps Script) lo entrega solo después de comprobar la contraseña. */
+  :root{--verde:#012B29;--verde2:#032D2B;--oro:#E6B95E;--oro2:#F6D180;--crema:#F5EEDF;
+    --oro-grad:linear-gradient(100deg,#9A7330,#C49641 20%,#F6D180 40%,#FBEEBA 50%,#E6B95E 62%,#C49641 80%,#9A7330)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.2rem;font-family:"Jost",system-ui,sans-serif;font-weight:300;color:var(--crema);
+    background:radial-gradient(ellipse at 50% 30%,#0A5249 0%,var(--verde) 55%,#011F1E 100%)}
+  .caja{width:min(420px,100%);padding:2.6rem 2.2rem;border-radius:24px;background:rgba(1,20,19,.72);border:1px solid rgba(230,185,94,.3);box-shadow:0 30px 70px -25px #000;text-align:center}
+  .gema{width:46px;margin:0 auto 1rem}
+  .marca{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:2rem;line-height:1.1;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);margin:.5rem 0 1.8rem}
+  label{display:block;text-align:left;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);margin-bottom:.5rem}
+  input{width:100%;padding:.9rem 1rem;border-radius:12px;background:rgba(245,238,223,.06);border:1px solid rgba(230,185,94,.35);color:var(--crema);font:inherit;font-size:1rem}
+  input:focus{outline:none;border-color:var(--oro2);box-shadow:0 0 0 3px rgba(246,209,128,.15)}
+  button{width:100%;margin-top:1.1rem;padding:1rem;border:0;border-radius:100px;background:var(--oro-grad);color:var(--verde);font:inherit;font-weight:500;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{min-height:1.4em;margin-top:1rem;font-size:.9rem;color:var(--oro2)}
+  .msg.error{color:#F2A9A0}
+  .ayuda{margin-top:1.4rem;font-size:.82rem;color:rgba(245,238,223,.55)}
+  .ayuda a{color:var(--oro2)}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+  <main class="caja">
+    <svg class="gema" viewBox="0 0 100 92" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEEBA"/><stop offset=".5" stop-color="#E6B95E"/><stop offset="1" stop-color="#9A7330"/></linearGradient></defs>
+      <path d="M25 8H75L94 30L50 88L6 30Z" fill="url(#g)" stroke="#9A7330" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M6 30H94M25 8L37 30L50 8L63 30L75 8M37 30L50 88L63 30" fill="none" stroke="#7A5A22" stroke-width="2" stroke-linejoin="round" opacity=".75"/>
+    </svg>
+    <p class="marca">Crea tu Joya</p>
+    <p class="sub">Cotizador del taller</p>
+    <form id="form" class="oculto" autocomplete="off">
+      <label for="clave">Contraseña del taller</label>
+      <input type="password" id="clave" autocomplete="current-password" required>
+      <button type="submit" id="entrar">Entrar</button>
+    </form>
+    <p class="msg" id="msg">Comprobando acceso…</p>
+    <p class="ayuda" id="ayuda">Es la misma contraseña del editor de la web. Si aún no la tienes o la olvidaste, créala en <a href="../#editar">la web → Acceso del taller</a>.</p>
+  </main>
+<script>
+(() => {
+  const API = 'https://script.google.com/macros/s/AKfycbxuzjsbtUOyZIS-qA37oY7aj99WA5dwyvh-IW_Dw9w_PE96k1mGH_YHqkw4Yr3z1Y8/exec';
+  const SES = 'ctj_sesion';          // la misma sesión que el editor de la web
+  const $ = s => document.querySelector(s);
+  const msg = (t, err) => { $('#msg').textContent = t; $('#msg').classList.toggle('error', !!err); };
+  const post = async body => {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    return r.json();
+  };
+  const verLogin = (t, err) => { $('#form').classList.remove('oculto'); msg(t || '', err); setTimeout(() => $('#clave').focus(), 50); };
+
+  async function abrir(token) {
+    msg('Abriendo el cotizador…');
+    try {
+      const d = await post({ accion: 'cotizador', token });
+      if (d.ok && typeof d.html === 'string') {
+        // Sustituye esta pantalla por el cotizador entregado por el servidor
+        document.open(); document.write(d.html); document.close();
+        return;
+      }
+      if (d.sesion === false) { sessionStorage.removeItem(SES); verLogin('Tu sesión caducó. Vuelve a entrar.', true); return; }
+      verLogin(d.error || 'No se pudo abrir el cotizador.', true);
+    } catch (e) { verLogin('Sin conexión con el servidor. Inténtalo de nuevo.', true); }
+  }
+
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#entrar'); btn.disabled = true; msg('Comprobando…');
+    try {
+      const d = await post({ accion: 'login', clave: $('#clave').value });
+      if (!d.ok) throw new Error(d.error || 'No se pudo entrar');
+      $('#clave').value = '';
+      sessionStorage.setItem(SES, d.token);
+      await abrir(d.token);
+    } catch (err) { msg(err.message, true); }
+    btn.disabled = false;
+  });
+
+  const token = sessionStorage.getItem(SES);
+  if (token) abrir(token); else verLogin('');
+})();
+</script>
+</body>
+</html>
