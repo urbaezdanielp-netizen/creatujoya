@@ -935,8 +935,8 @@ body.editando .ed-barra{transform:translateX(-50%)}
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#disena">Diseña</a></li>
       <li><a href="#colecciones">Colecciones</a></li>
-      <li><a href="#tarifas">Tarifas</a></li>
       <li><a href="#oro">Compramos oro</a></li>
+      <li><a href="#tarifas">Tarifas</a></li>
       <li><a href="#visitanos">Visítanos</a></li>
     </ul>
     <a class="btn btn-oro" href="https://wa.me/584242324793" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escríbenos</a>
@@ -1755,8 +1755,11 @@ body.editando .ed-barra{transform:translateX(-50%)}
     const y = scrollY;
     nav.classList.toggle('compacta', y > 60);
     waF.classList.toggle('ver', y > innerHeight * .6);
-    let actual = -1;
-    secciones.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) actual = i; });
+    let actual = -1, masReciente = -Infinity; // la última sección que cruzó la línea del 40 %
+    secciones.forEach((s, i) => {
+      const top = s ? s.getBoundingClientRect().top : Infinity;
+      if (top < innerHeight * .4 && top > masReciente) { masReciente = top; actual = i; }
+    });
     enlaces.forEach((a, i) => a.classList.toggle('activo', i === actual));
     // Línea del proceso
     const lt = $('#lineaTiempo'), r = lt.getBoundingClientRect();
