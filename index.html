@@ -237,29 +237,39 @@ section{position:relative}
 .cinta span{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--oro-400);padding:0 2.2rem;display:flex;align-items:center;gap:4.4rem;white-space:nowrap}
 .cinta span::after{content:"✦";font-style:normal;font-size:.9rem;color:var(--oro-600)}
 @keyframes desliza{to{transform:translateX(-50%)}}
+.cinta-pasos{border-block:1px solid rgba(230,185,94,.2);padding:1.3rem 0;overflow:hidden;background:var(--verde-950)}
+.cinta-pasos:hover .cinta-pista{animation-play-state:paused}
+.cinta-pasos span{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--oro-400);padding:0 2.2rem;display:flex;align-items:center;gap:4.4rem;white-space:nowrap}
+.cinta-pasos span::after{content:"✦";font-style:normal;font-size:.9rem;color:var(--oro-600)}
 
 /* ===================== Servicios ===================== */
-.servicios{padding:9rem 0 8rem}
+.servicios{padding:9rem 0 8rem;background:var(--crema);color:var(--tinta)}
+.servicios .eyebrow{color:var(--oro-700)}
+.servicios .eyebrow::before,.servicios .eyebrow::after{background:linear-gradient(90deg,transparent,var(--oro-700))}
+.servicios .titulo{color:var(--verde-800)}
+.servicios .titulo em{color:var(--oro-600)}
+.servicios .lead{color:rgba(11,36,34,.75)}
+.servicios .btn-linea{color:var(--verde-800);border-color:var(--verde-700)}
 .rejilla-servicios{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4.5rem;perspective:1200px}
 .tarjeta{
   --mx:50%;--my:50%;
   position:relative;padding:2.6rem 1.9rem 2.3rem;border-radius:22px;
-  background:linear-gradient(160deg,rgba(10,82,73,.55),rgba(1,31,30,.75));
-  border:1px solid rgba(230,185,94,.18);overflow:hidden;
+  background:#fff8ec;
+  border:1px solid rgba(154,115,48,.2);overflow:hidden;
   transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;
 }
 .tarjeta::before{
   content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .4s;
   background:radial-gradient(420px circle at var(--mx) var(--my),rgba(246,209,128,.18),transparent 45%);
 }
-.tarjeta:hover{border-color:rgba(246,209,128,.55);box-shadow:0 30px 60px -25px rgba(0,0,0,.6),0 0 40px -18px rgba(246,209,128,.5)}
+.tarjeta:hover{border-color:rgba(198,150,65,.6);box-shadow:0 30px 60px -25px rgba(154,115,48,.45),0 0 40px -18px rgba(230,185,94,.5)}
 .tarjeta:hover::before{opacity:1}
 .tarjeta>*{position:relative;transform:translateZ(30px)}
-.tarjeta .icono{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(230,185,94,.45);margin-bottom:1.8rem;background:rgba(1,31,30,.6)}
+.tarjeta .icono{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(154,115,48,.4);margin-bottom:1.8rem;background:var(--verde-800)}
 .tarjeta .icono svg{width:30px;height:30px}
-.tarjeta .num{position:absolute;top:1.6rem;right:1.8rem;font-family:var(--serif);font-size:1rem;color:rgba(230,185,94,.5);transform:translateZ(20px)}
-.tarjeta h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;line-height:1.15;margin-bottom:.8rem;color:var(--oro-300)}
-.tarjeta p{font-size:.95rem;color:rgba(245,238,223,.72)}
+.tarjeta .num{position:absolute;top:1.6rem;right:1.8rem;font-family:var(--serif);font-size:1rem;color:rgba(154,115,48,.65);transform:translateZ(20px)}
+.tarjeta h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;line-height:1.15;margin-bottom:.8rem;color:var(--verde-800)}
+.tarjeta p{font-size:.95rem;color:rgba(11,36,34,.75)}
 
 /* ===================== Proceso ===================== */
 .proceso{padding:8rem 0;background:linear-gradient(var(--verde-900),var(--verde-950))}
@@ -277,36 +287,66 @@ section{position:relative}
 .paso p{font-size:.93rem;color:rgba(245,238,223,.7);max-width:240px;margin:auto}
 
 /* ===================== Diseña tu joya ===================== */
-.disena{padding:9rem 0;overflow:hidden}
+.disena{background:var(--verde-900);color:var(--crema);overflow:hidden}
 .disena::before{content:"";position:absolute;inset:0;background:var(--satin) center/cover;opacity:.35}
-.disena::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,transparent,var(--verde-900) 80%)}
-.disena .contenedor{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+.disena::after{content:"";position:absolute;left:0;right:0;top:0;height:14rem;pointer-events:none;
+  background:linear-gradient(to bottom,var(--verde-950),transparent)}
+.disena .contenedor{position:relative;z-index:1}
+.disena-cab{position:relative;padding:8rem 0 2rem;color:var(--crema);overflow:hidden}
+.disena-cab::before,.disena-cab::after{background:none}
+.disena-cab-txt{max-width:720px}
+.disena-cab .eyebrow{color:var(--oro-500)}
+.disena-cab .eyebrow::before,.disena-cab .eyebrow::after{background:linear-gradient(90deg,transparent,var(--oro-500))}
+.disena-cab .titulo{color:var(--crema)}
+.disena-cab .lead{color:rgba(245,238,223,.78)}
+.disena-cuerpo{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:start;padding:2.5rem 0 9rem}
 .ficha{display:grid;gap:1.4rem}
-.ficha-top{padding:2.4rem 2.4rem 2rem;border-radius:26px;border:1px solid rgba(230,185,94,.25);
-  background:linear-gradient(160deg,rgba(10,82,73,.55),rgba(1,31,30,.85));position:relative;overflow:hidden}
-.ficha-top::after{content:"";position:absolute;inset:12px;border-radius:18px;border:1px solid rgba(230,185,94,.12);pointer-events:none}
-.ficha-pieza{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05;color:var(--crema);margin:.9rem 0 .3rem}
+.ficha-top{padding:2.4rem 2.4rem 2rem;border-radius:26px;border:1px solid rgba(154,115,48,.2);background:#fff8ec;
+  box-shadow:0 30px 55px -35px rgba(154,115,48,.55);position:relative;overflow:hidden}
+.ficha-top::after{content:"";position:absolute;inset:12px;border-radius:18px;border:1px solid rgba(154,115,48,.14);pointer-events:none}
+.ficha-top .eyebrow{color:var(--oro-700)}
+.ficha-top .eyebrow::before,.ficha-top .eyebrow::after{background:linear-gradient(90deg,transparent,var(--oro-700))}
+.ficha-pieza{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05;color:var(--verde-800);margin:.9rem 0 .3rem}
 .ficha-grabado{font-family:var(--script);font-size:clamp(2.6rem,5vw,3.8rem);line-height:1.25;overflow-wrap:anywhere}
+.ficha-top .ficha-grabado{background:linear-gradient(135deg,#C49641,#9A7330);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ficha-grabado:empty{display:none}
-.ficha-datos{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid rgba(230,185,94,.18)}
-.ficha-datos dt{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-500);margin-bottom:.35rem}
-.ficha-datos dd{display:flex;align-items:center;gap:.55rem;font-size:1rem;color:var(--crema)}
+.ficha-datos{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid rgba(154,115,48,.2)}
+.ficha-datos dt{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-700);margin-bottom:.35rem}
+.ficha-datos dd{display:flex;align-items:center;gap:.55rem;font-size:1rem;color:var(--verde-900)}
 .ficha-datos .muestra{width:16px;height:16px;flex:none;transition:background .5s}
 .cambia{animation:cambia .55s var(--ease)}
 @keyframes cambia{from{opacity:.2;transform:translateY(6px)}}
-.ficha-chat{border-radius:22px;overflow:hidden;border:1px solid rgba(230,185,94,.2);background:var(--verde-950)}
-.chat-cab{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;background:rgba(10,82,73,.45);border-bottom:1px solid rgba(230,185,94,.15)}
+.ficha-chat{border-radius:22px;overflow:hidden;border:1px solid rgba(154,115,48,.2);background:#fff8ec;box-shadow:0 30px 55px -35px rgba(1,43,41,.6)}
+.ficha-nota{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;text-align:center;
+  padding:2.8rem 1.4rem 3.2rem;
+  font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.8rem,3.2vw,3.1rem);line-height:1.3;letter-spacing:.01em;
+  text-wrap:balance;
+  background:linear-gradient(100deg,var(--crema) 0%,var(--oro-200) 20%,var(--oro-300) 42%,var(--oro-400) 60%,var(--oro-300) 80%,var(--crema) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.ficha-nota::before{content:"";flex:none;width:11px;height:11px;transform:rotate(45deg);background:var(--oro-400)}
+.chat-cab{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;background:rgba(154,115,48,.07);border-bottom:1px solid rgba(154,115,48,.16)}
 .chat-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--verde-900);border:1px solid rgba(230,185,94,.45)}
 .chat-avatar svg{width:20px}
-.chat-cab b{display:block;font-weight:500;font-size:.95rem;color:var(--oro-300)}
-.chat-cab small{font-size:.75rem;color:rgba(245,238,223,.55)}
-.chat-cuerpo{padding:1.3rem 1.2rem 1.4rem;display:flex;justify-content:flex-end;
-  background:radial-gradient(circle at 20% 20%,rgba(230,185,94,.06),transparent 50%),var(--verde-950)}
+.chat-cab b{display:block;font-weight:500;font-size:.95rem;color:var(--verde-800)}
+.chat-cab small{font-size:.75rem;color:rgba(11,36,34,.6)}
+.chat-cuerpo{padding:1.3rem 1.2rem 1.4rem;display:flex;justify-content:flex-end;background:none}
 .burbuja{max-width:88%;padding:.85rem 1rem .5rem;border-radius:16px 16px 4px 16px;background:linear-gradient(150deg,#0F5A50,#0A4740);
   color:var(--crema);font-size:.92rem;line-height:1.55;white-space:pre-line;box-shadow:0 10px 25px -15px #000;overflow-wrap:anywhere}
 .burbuja em{display:block;text-align:right;font-style:normal;font-size:.68rem;color:var(--oro-400);margin-top:.3rem}
-@media (min-width:1025px){.disena .contenedor{align-items:start}.ficha{position:sticky;top:110px}}
-.panel{background:rgba(1,31,30,.72);border:1px solid rgba(230,185,94,.22);border-radius:26px;padding:2.6rem}
+@media (min-width:1025px){.ficha{order:-1;position:sticky;top:110px}}
+.panel{position:relative;background:#fff8ec;color:var(--tinta);border:1px solid rgba(154,115,48,.2);border-radius:28px;padding:2.8rem;
+  box-shadow:0 40px 70px -35px rgba(1,43,41,.7);overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0;background:none}
+.panel>*{position:relative}
+.panel .campo>label,.panel .campo>span{color:var(--oro-700)}
+.panel .op:not(.sel){border-color:rgba(154,115,48,.35);color:rgba(11,36,34,.85)}
+.panel .op:not(.sel):hover{border-color:var(--oro-600);color:var(--verde-800)}
+.panel .campo input,.panel .campo textarea{background:#fff;border-color:rgba(154,115,48,.35);color:var(--tinta)}
+.panel .campo input::placeholder,.panel .campo textarea::placeholder{color:rgba(11,36,34,.42)}
+.panel .campo input:focus,.panel .campo textarea:focus{border-color:var(--oro-600);box-shadow:0 0 0 4px rgba(198,150,65,.18)}
+.panel .nota{color:rgba(11,36,34,.6)}
+.guia-link{display:inline-block;margin-top:.75rem;font-size:.82rem;color:var(--oro-700);border-bottom:1px solid rgba(154,115,48,.4);padding-bottom:1px}
+.guia-link:hover{color:var(--verde-800)}
 .campo{margin-bottom:1.8rem}
 .campo>label,.campo>span{display:block;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--oro-500);margin-bottom:.8rem}
 .opciones{display:flex;flex-wrap:wrap;gap:.6rem}
@@ -328,18 +368,27 @@ section{position:relative}
 .oculto{display:none!important}
 
 /* ===================== Colecciones ===================== */
-.colecciones{padding:9rem 0}
+.colecciones{padding:9rem 0;background:var(--crema);color:var(--tinta)}
+.colecciones .eyebrow{color:var(--oro-700)}
+.colecciones .eyebrow::before,.colecciones .eyebrow::after{background:linear-gradient(90deg,transparent,var(--oro-700))}
+.colecciones .titulo{color:var(--verde-800)}
+.colecciones .titulo em{color:var(--oro-600)}
+.colecciones .lead{color:rgba(11,36,34,.75)}
+.colecciones .op:not(.sel){border-color:rgba(154,115,48,.35);color:rgba(11,36,34,.85)}
+.colecciones .op:not(.sel):hover{border-color:var(--oro-600);color:var(--verde-800)}
+.colecciones .pieza-card{border-color:rgba(154,115,48,.22)}
+.colecciones .btn-linea{color:var(--verde-800);border-color:var(--verde-700)}
 .filtros{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:2.6rem}
 .rejilla-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
 .pieza-card{
   position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;cursor:pointer;
-  background:var(--verde-950);border:1px solid rgba(230,185,94,.15);
+  background:#EADFC8;border:1px solid rgba(154,115,48,.22);
   transition:transform .6s var(--ease),border-color .4s,box-shadow .6s;
 }
 .pieza-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.pieza-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,31,30,0) 45%,rgba(1,31,30,.92) 100%);transition:opacity .5s}
+.pieza-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(98,69,28,0) 45%,rgba(98,69,28,.9) 100%);transition:opacity .5s}
 .pieza-card:hover img{transform:scale(1.07)}
-.pieza-card:hover{border-color:rgba(246,209,128,.55);transform:translateY(-6px);box-shadow:0 30px 50px -25px rgba(0,0,0,.7),0 0 35px -15px rgba(246,209,128,.45)}
+.pieza-card:hover{border-color:rgba(198,150,65,.6);transform:translateY(-6px);box-shadow:0 30px 50px -25px rgba(154,115,48,.5),0 0 35px -15px rgba(230,185,94,.45)}
 .pieza-card .info{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.5rem 1.7rem;text-align:left}
 .pieza-card .info small{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-400)}
 .pieza-card .info h3{font-family:var(--serif);font-size:1.55rem;font-weight:500;color:var(--crema);line-height:1.2}
@@ -349,7 +398,7 @@ section{position:relative}
 .pieza-card:hover .cotizar{opacity:1;transform:none}
 .pieza-card .ver{
   position:absolute;top:1.1rem;right:1.1rem;z-index:1;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(1,31,30,.65);border:1px solid rgba(230,185,94,.45);transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease)
+  background:rgba(98,69,28,.72);border:1px solid rgba(230,185,94,.55);transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease)
 }
 .pieza-card .ver svg{width:17px;height:17px}
 .pieza-card:hover .ver{transform:none}
@@ -500,7 +549,9 @@ footer{background:var(--verde-950);padding:4rem 0 2.2rem;border-top:1px solid rg
   --acc-grad:linear-gradient(100deg,#7E8A8D 0%,#AEB8BB 15%,#E9EDEE 32%,#FFFFFF 42%,#D5DBDD 55%,#AEB8BB 70%,#E9EDEE 86%,#7E8A8D 100%);
 }
 .tarifas[data-metal="plata"]{background-color:#0B1F1E}
-.tarifas::before{content:"";position:absolute;inset:0;background:var(--satin) center/cover;opacity:.28;transition:filter .8s}
+.tarifas::before{content:"";position:absolute;inset:0;background:var(--satin) center/cover;opacity:.28;transition:filter .8s;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 9rem),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 9rem),transparent 100%)}
 .tarifas[data-metal="plata"]::before{filter:grayscale(1) brightness(.9)}
 .tarifas::after{ /* barrido de luz al cambiar de metal */
   content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
@@ -712,15 +763,15 @@ body.editando .ed-barra{transform:translateX(-50%)}
 .subir-zona small{font-size:.8rem;color:rgba(245,238,223,.5)}
 
 /* ===================== Confianza ===================== */
-.confianza{padding:0 0 7rem;background:var(--verde-950)}
+.confianza{padding:0 0 7rem;background:var(--crema);color:var(--tinta)}
 .sellos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.sello-conf{display:flex;gap:1rem;align-items:flex-start;padding:1.6rem 1.5rem;border-radius:20px;border:1px solid rgba(230,185,94,.18);
-  background:linear-gradient(160deg,rgba(10,82,73,.35),rgba(1,20,19,.6));transition:border-color .4s,transform .5s var(--ease)}
-.sello-conf:hover{border-color:rgba(246,209,128,.5);transform:translateY(-4px)}
-.sello-conf .ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(230,185,94,.45);background:rgba(1,31,30,.7)}
+.sello-conf{display:flex;gap:1rem;align-items:flex-start;padding:1.6rem 1.5rem;border-radius:20px;border:1px solid rgba(154,115,48,.2);
+  background:#fff8ec;transition:border-color .4s,transform .5s var(--ease)}
+.sello-conf:hover{border-color:rgba(198,150,65,.55);transform:translateY(-4px)}
+.sello-conf .ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(154,115,48,.4);background:var(--verde-800)}
 .sello-conf .ic svg{width:22px;height:22px}
-.sello-conf h4{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;color:var(--oro-300);margin-bottom:.25rem}
-.sello-conf p{font-size:.9rem;color:rgba(245,238,223,.7)}
+.sello-conf h4{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;color:var(--verde-800);margin-bottom:.25rem}
+.sello-conf p{font-size:.9rem;color:rgba(11,36,34,.72)}
 
 /* ===================== Regalos por ocasión ===================== */
 .regalos{padding:8rem 0;background:linear-gradient(var(--verde-900),var(--verde-950))}
@@ -740,34 +791,40 @@ body.editando .ed-barra{transform:translateX(-50%)}
 .ocasion:hover .ir svg{transform:translateX(4px)}
 
 /* ===================== Preguntas frecuentes + talla ===================== */
-.preguntas{padding:8rem 0}
+.preguntas{padding:8rem 0;background:var(--crema);color:var(--tinta)}
 .preguntas .contenedor{display:grid;grid-template-columns:1.3fr .9fr;gap:3.5rem;align-items:start}
-.faq{margin-top:2.4rem;border-top:1px solid rgba(230,185,94,.18)}
-.faq details{border-bottom:1px solid rgba(230,185,94,.18)}
+.preguntas .eyebrow{color:var(--oro-700)}
+.preguntas .eyebrow::before,.preguntas .eyebrow::after{background:linear-gradient(90deg,transparent,var(--oro-700))}
+.preguntas .titulo{color:var(--verde-800)}
+.preguntas .titulo em{color:var(--oro-600)}
+.faq{margin-top:2.4rem;border-top:1px solid rgba(154,115,48,.25)}
+.faq details{border-bottom:1px solid rgba(154,115,48,.25)}
 .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.3rem .2rem;cursor:pointer;
-  font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--crema);transition:color .3s}
+  font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--verde-800);transition:color .3s}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:hover{color:var(--oro-300)}
-.faq summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid rgba(230,185,94,.45)}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--oro-400);transition:transform .4s var(--ease)}
+.faq summary:hover{color:var(--oro-700)}
+.faq summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid rgba(154,115,48,.5)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--oro-700);transition:transform .4s var(--ease)}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i::after{transform:rotate(0)}
-.faq details[open] summary{color:var(--oro-300)}
-.faq .resp{padding:0 .2rem 1.4rem;color:rgba(245,238,223,.75);font-size:.98rem;max-width:640px}
-.talla{position:sticky;top:110px;padding:2.4rem 2.2rem;border-radius:26px;border:1px solid rgba(230,185,94,.28);
-  background:linear-gradient(160deg,rgba(10,82,73,.5),rgba(1,20,19,.88))}
-.talla h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.15;color:var(--oro-300);margin:.7rem 0 .6rem}
-.talla>p{font-size:.93rem;color:rgba(245,238,223,.72)}
-.talla ol{margin:1.2rem 0 1.4rem 1.1rem;display:grid;gap:.45rem;font-size:.92rem;color:rgba(245,238,223,.8)}
-.talla ol li::marker{color:var(--oro-500);font-family:var(--serif)}
+.faq details[open] summary{color:var(--oro-700)}
+.faq .resp{padding:0 .2rem 1.4rem;color:rgba(11,36,34,.78);font-size:.98rem;max-width:640px}
+.talla{position:sticky;top:110px;padding:2.4rem 2.2rem;border-radius:26px;border:1px solid rgba(154,115,48,.28);
+  background:#fff8ec;box-shadow:0 30px 55px -35px rgba(154,115,48,.55)}
+.talla h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.15;color:var(--verde-800);margin:.7rem 0 .6rem}
+.talla>p{font-size:.93rem;color:rgba(11,36,34,.72)}
+.talla ol{margin:1.2rem 0 1.4rem 1.1rem;display:grid;gap:.45rem;font-size:.92rem;color:rgba(11,36,34,.82)}
+.talla ol li::marker{color:var(--oro-700);font-family:var(--serif)}
 .talla .modos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
 .talla .modos .op{justify-content:center;font-size:.8rem;padding:.6rem .5rem}
+.talla .modos .op:not(.sel){border-color:rgba(154,115,48,.35);color:rgba(11,36,34,.85)}
+.talla .modos .op:not(.sel):hover{border-color:var(--oro-600);color:var(--verde-800)}
 .talla-campo{display:flex;align-items:center;gap:.6rem}
-.talla-campo input{flex:1;min-width:0;padding:.9rem 1rem;border-radius:14px;background:rgba(245,238,223,.06);border:1px solid rgba(230,185,94,.3);color:var(--crema);font:inherit;font-size:1.1rem}
-.talla-campo input:focus{outline:none;border-color:var(--oro-400);box-shadow:0 0 0 4px rgba(246,209,128,.12)}
-.talla-campo span{font-size:.9rem;color:rgba(245,238,223,.6)}
-.talla-res{margin:1.1rem 0 1.3rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(1,20,19,.6);border:1px dashed rgba(230,185,94,.3);font-size:.92rem;color:rgba(245,238,223,.75);min-height:3.2rem}
-.talla-res b{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--oro-300)}
+.talla-campo input{flex:1;min-width:0;padding:.9rem 1rem;border-radius:14px;background:#fff;border:1px solid rgba(154,115,48,.35);color:var(--tinta);font:inherit;font-size:1.1rem}
+.talla-campo input:focus{outline:none;border-color:var(--oro-600);box-shadow:0 0 0 4px rgba(198,150,65,.18)}
+.talla-campo span{font-size:.9rem;color:rgba(11,36,34,.6)}
+.talla-res{margin:1.1rem 0 1.3rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(154,115,48,.08);border:1px dashed rgba(154,115,48,.4);font-size:.92rem;color:rgba(11,36,34,.75);min-height:3.2rem}
+.talla-res b{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--oro-700)}
 .talla .btn{width:100%;justify-content:center}
 
 @media (max-width:1024px){
@@ -788,7 +845,7 @@ body.editando .ed-barra{transform:translateX(-50%)}
 /* ===================== Responsive ===================== */
 @media (max-width:1024px){
   .rejilla-servicios{grid-template-columns:repeat(2,1fr)}
-  .disena .contenedor,.oro .contenedor,.visitanos .contenedor{grid-template-columns:1fr}
+  .disena-cuerpo,.oro .contenedor,.visitanos .contenedor{grid-template-columns:1fr}
   .ficha{order:2}
 }
 @media (max-width:860px){
@@ -816,7 +873,9 @@ body.editando .ed-barra{transform:translateX(-50%)}
   .pieza-card .cotizar{display:none}
   .panel{padding:1.8rem}
   .ficha-top,.oro-pasos{padding:2rem 1.6rem}
-  .servicios,.disena,.colecciones,.oro,.visitanos{padding:6rem 0}
+  .servicios,.colecciones,.oro,.visitanos{padding:6rem 0}
+  .disena-cab{padding:5.5rem 0 2rem}
+  .disena-cuerpo{padding:2.5rem 0 6rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -964,47 +1023,32 @@ body.editando .ed-barra{transform:translateX(-50%)}
   </div>
 </section>
 
-<!-- ===================== CONFIANZA ===================== -->
-<section class="confianza" id="confianza">
-  <div class="contenedor">
-    <div class="sellos">
-      <div class="sello-conf rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="url(#g-oro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h4"/><circle cx="16" cy="18" r="2.2"/></svg></span><div><h4>Certificado</h4><p>Cada pieza se entrega con su certificado.</p></div></div>
-      <div class="sello-conf rv" data-d="1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="url(#g-oro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h4>Garantía</h4><p>Respaldamos el trabajo de nuestro taller.</p></div></div>
-      <div class="sello-conf rv" data-d="2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="url(#g-oro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span><div><h4>Envíos</h4><p>Hacemos envíos de tu joya.</p></div></div>
-      <div class="sello-conf rv" data-d="3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="url(#g-oro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><h4>Formas de pago</h4><p>Bolívares, divisas y Binance.</p></div></div>
-    </div>
+<!-- ===================== CINTA DE PASOS ===================== -->
+<div class="cinta-pasos" aria-hidden="true">
+  <div class="cinta-pista">
+    <span>Empieza a crear tu joya • Sigue los pasos y solicita tu cotización totalmente gratis</span>
+    <span>Empieza a crear tu joya • Sigue los pasos y solicita tu cotización totalmente gratis</span>
+    <span>Empieza a crear tu joya • Sigue los pasos y solicita tu cotización totalmente gratis</span>
+    <span>Empieza a crear tu joya • Sigue los pasos y solicita tu cotización totalmente gratis</span>
+    <span>Empieza a crear tu joya • Sigue los pasos y solicita tu cotización totalmente gratis</span>
+    <span>Empieza a crear tu joya • Sigue los pasos y solicita tu cotización totalmente gratis</span>
   </div>
-</section>
+</div>
 
 <!-- ===================== DISEÑA TU JOYA ===================== -->
 <section class="disena" id="disena">
-  <div class="contenedor">
-    <aside class="ficha rv" aria-live="polite">
-      <div class="ficha-top">
-        <span class="eyebrow">Tu diseño</span>
-        <p class="ficha-pieza" id="fPieza">Anillo</p>
-        <p class="ficha-grabado oro-texto" id="fGrabado"></p>
-        <dl class="ficha-datos">
-          <div><dt>Metal</dt><dd><i class="muestra" id="fMetalM"></i><span id="fMetal">Oro amarillo</span></dd></div>
-          <div><dt>Piedra</dt><dd><i class="muestra" id="fGemaM"></i><span id="fGema">Brillante blanco</span></dd></div>
-        </dl>
+  <div class="disena-cab">
+    <div class="contenedor">
+      <div class="disena-cab-txt rv">
+        <span class="eyebrow">Crea tu joya</span>
+        <h2 class="titulo" style="font-size:clamp(2.2rem,4.4vw,3.4rem)">Tú haces el diseño, <em class="oro-texto">nosotros la magia</em></h2>
+        <p class="lead">Elige la pieza, el tipo, el metal, la piedra y la talla. Mira cómo queda tu diseño y envíanoslo por WhatsApp: te asesoramos sin compromiso.</p>
       </div>
-      <div class="ficha-chat">
-        <div class="chat-cab">
-          <span class="chat-avatar"><svg viewBox="0 0 100 92"><use href="#diamante"/></svg></span>
-          <div><b>Crea tu Joya</b><small>Así nos llegará tu mensaje</small></div>
-        </div>
-        <div class="chat-cuerpo">
-          <div class="burbuja"><span id="burbuja"></span><em>ahora ✓✓</em></div>
-        </div>
-      </div>
-    </aside>
+    </div>
+  </div>
 
-    <div class="panel rv" data-d="1">
-      <span class="eyebrow">Crea tu joya</span>
-      <h2 class="titulo" style="font-size:clamp(2rem,4vw,3rem)">Tú haces el diseño, <em class="oro-texto">nosotros la magia</em></h2>
-      <p class="lead" style="margin-bottom:2rem;font-size:1rem">Juega con las opciones y envíanos tu idea por WhatsApp. Te asesoramos sin compromiso.</p>
-
+  <div class="contenedor disena-cuerpo">
+      <div class="panel rv">
       <div class="campo">
         <span>Tipo de pieza</span>
         <div class="opciones" data-grupo="pieza">
@@ -1015,6 +1059,17 @@ body.editando .ed-barra{transform:translateX(-50%)}
           <button class="op" data-valor="dije" data-nombre="Dije">Dije</button>
           <button class="op" data-valor="zarcillos" data-nombre="Zarcillos">Zarcillos</button>
           <button class="op" data-valor="otra" data-nombre="Otra pieza (te la describo)">Otra pieza</button>
+        </div>
+      </div>
+      <div class="campo" id="campoTipo">
+        <span>Tipo de anillo</span>
+        <div class="opciones" data-grupo="tipo">
+          <button class="op sel" data-valor="solitario" data-nombre="Solitario">Solitario</button>
+          <button class="op" data-valor="compromiso" data-nombre="De compromiso">De compromiso</button>
+          <button class="op" data-valor="alianza" data-nombre="Alianza">Alianza</button>
+          <button class="op" data-valor="sortija" data-nombre="Sortija">Sortija</button>
+          <button class="op" data-valor="sello" data-nombre="Sello">Sello</button>
+          <button class="op" data-valor="otro" data-nombre="Otro (te lo describo)">Otro</button>
         </div>
       </div>
       <div class="campo">
@@ -1036,6 +1091,11 @@ body.editando .ed-barra{transform:translateX(-50%)}
           <button class="op" data-valor="#B48BE0" data-nombre="Amatista"><i class="muestra" style="background:#B48BE0"></i>Amatista</button>
         </div>
       </div>
+      <div class="campo" id="campoTalla">
+        <label for="talla" id="lblTalla">Talla del anillo</label>
+        <input id="talla" type="text" maxlength="24" placeholder="Ej. 7 · 54 mm" autocomplete="off">
+        <a class="guia-link" id="guiaTalla" href="#guiaTallas">¿No la sabes? Mira la guía de tallas</a>
+      </div>
       <div class="campo" id="campoNombre">
         <label for="nombre">Nombre o grabado</label>
         <input id="nombre" type="text" maxlength="12" placeholder="Ej. Sofía" autocomplete="off">
@@ -1046,6 +1106,31 @@ body.editando .ed-barra{transform:translateX(-50%)}
       </div>
       <a id="enviarIdea" class="btn btn-oro" href="https://wa.me/584242324793" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar mi idea por WhatsApp</a>
       <p class="nota">Sin compromiso. Cada pieza se diseña contigo en el taller.</p>
+      </div>
+
+      <aside class="ficha rv" aria-live="polite">
+        <div class="ficha-top">
+          <span class="eyebrow">Tu diseño</span>
+          <p class="ficha-pieza" id="fPieza">Anillo</p>
+          <p class="ficha-grabado" id="fGrabado"></p>
+          <dl class="ficha-datos">
+            <div><dt>Metal</dt><dd><i class="muestra" id="fMetalM"></i><span id="fMetal">Oro amarillo</span></dd></div>
+            <div><dt>Piedra</dt><dd><i class="muestra" id="fGemaM"></i><span id="fGema">Brillante blanco</span></dd></div>
+            <div id="datoTipo"><dt>Tipo</dt><dd><span id="fTipo">Solitario</span></dd></div>
+            <div><dt id="dtTalla">Talla</dt><dd><span id="fTalla">Por definir</span></dd></div>
+          </dl>
+        </div>
+        <div class="ficha-chat">
+          <div class="chat-cab">
+            <span class="chat-avatar"><svg viewBox="0 0 100 92"><use href="#diamante"/></svg></span>
+            <div><b>Crea tu Joya</b><small>Así nos llegará tu mensaje</small></div>
+          </div>
+          <div class="chat-cuerpo">
+            <div class="burbuja"><span id="burbuja"></span><em>ahora ✓✓</em></div>
+          </div>
+        </div>
+        <p class="ficha-nota">Asesoría personalizada antes de fabricar • Presupuesto sin compromiso</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -1120,6 +1205,37 @@ body.editando .ed-barra{transform:translateX(-50%)}
   </div>
 </section>
 
+<!-- ===================== COMPRAMOS ORO ===================== -->
+<section class="oro" id="oro">
+  <div class="contenedor">
+    <div>
+      <span class="eyebrow rv">Compra de oro y plata</span>
+      <h2 class="titulo rv" data-d="1">Compramos tu <em>oro y plata</em></h2>
+      <p class="lead rv" data-d="2">En cualquier presentación y cantidad. Te atendemos con transparencia, en un espacio privado y seguro.</p>
+      <div class="ventajas">
+        <div class="ventaja rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><b>Pesos en gramos</b></div>
+        <div class="ventaja rv" data-d="1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>Pago al instante</b></div>
+        <div class="ventaja rv" data-d="2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Avalúo gratuito</b></div>
+        <div class="ventaja rv" data-d="3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Seguridad y oficina privada</b></div>
+      </div>
+      <div class="permuta rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#g-oro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        <p><strong>Aceptamos tus prendas como método de pago</strong>Transforma esas joyas que ya no usas en la pieza de tus sueños.</p>
+      </div>
+    </div>
+    <div class="oro-pasos rv" data-d="2">
+      <span class="eyebrow">Así de simple</span>
+      <h3>Vende o cambia tus prendas en tres pasos</h3>
+      <ol>
+        <li><b>01</b><div><h4>Trae tus piezas</h4><p>Oro o plata, en cualquier presentación y cantidad: cadenas rotas, piezas sueltas o joyas que ya no usas.</p></div></li>
+        <li><b>02</b><div><h4>Avalúo gratuito</h4><p>Las pesamos en gramos y te atendemos de forma personalizada, en oficina privada y con total seguridad.</p></div></li>
+        <li><b>03</b><div><h4>Cobra o transforma</h4><p>Recibe tu pago al instante, o úsalas como parte de pago de tu nueva joya.</p></div></li>
+      </ol>
+      <a class="btn btn-oro" href="https://wa.me/584242324793?text=Hola%20Crea%20tu%20Joya%2C%20quiero%20un%20aval%C3%BAo%20de%20mis%20prendas" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Solicitar avalúo por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== TARIFAS DEL DÍA ===================== -->
 <section class="tarifas" id="tarifas" data-metal="oro">
   <div class="contenedor">
@@ -1179,37 +1295,6 @@ body.editando .ed-barra{transform:translateX(-50%)}
     </form>
   </div>
 </div>
-
-<!-- ===================== COMPRAMOS ORO ===================== -->
-<section class="oro" id="oro">
-  <div class="contenedor">
-    <div>
-      <span class="eyebrow rv">Compra de oro y plata</span>
-      <h2 class="titulo rv" data-d="1">Compramos tu <em>oro y plata</em></h2>
-      <p class="lead rv" data-d="2">En cualquier presentación y cantidad. Te atendemos con transparencia, en un espacio privado y seguro.</p>
-      <div class="ventajas">
-        <div class="ventaja rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><b>Pesos en gramos</b></div>
-        <div class="ventaja rv" data-d="1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>Pago al instante</b></div>
-        <div class="ventaja rv" data-d="2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Avalúo gratuito</b></div>
-        <div class="ventaja rv" data-d="3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6D180" stroke-width="1.6" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Seguridad y oficina privada</b></div>
-      </div>
-      <div class="permuta rv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="url(#g-oro)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
-        <p><strong>Aceptamos tus prendas como método de pago</strong>Transforma esas joyas que ya no usas en la pieza de tus sueños.</p>
-      </div>
-    </div>
-    <div class="oro-pasos rv" data-d="2">
-      <span class="eyebrow">Así de simple</span>
-      <h3>Vende o cambia tus prendas en tres pasos</h3>
-      <ol>
-        <li><b>01</b><div><h4>Trae tus piezas</h4><p>Oro o plata, en cualquier presentación y cantidad: cadenas rotas, piezas sueltas o joyas que ya no usas.</p></div></li>
-        <li><b>02</b><div><h4>Avalúo gratuito</h4><p>Las pesamos en gramos y te atendemos de forma personalizada, en oficina privada y con total seguridad.</p></div></li>
-        <li><b>03</b><div><h4>Cobra o transforma</h4><p>Recibe tu pago al instante, o úsalas como parte de pago de tu nueva joya.</p></div></li>
-      </ol>
-      <a class="btn btn-oro" href="https://wa.me/584242324793?text=Hola%20Crea%20tu%20Joya%2C%20quiero%20un%20aval%C3%BAo%20de%20mis%20prendas" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Solicitar avalúo por WhatsApp</a>
-    </div>
-  </div>
-</section>
 
 <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
 <section class="preguntas" id="preguntas">
@@ -1713,9 +1798,9 @@ body.editando .ed-barra{transform:translateX(-50%)}
     plata:    ['#FFFFFF', '#E3E8EA', '#B9C2C5', '#6F7B7E'],
     bano:     ['#FFF3C4', '#F2D27C', '#DDB257', '#A5803A']
   };
-  const estado = { pieza: 'anillo', metal: 'amarillo', gema: '#E8F3F5' };
-  const nombres = { pieza: 'Anillo', metal: 'Oro amarillo', gema: 'Brillante blanco' };
-  const inNombre = $('#nombre'), inDetalle = $('#detalle'), btnEnviar = $('#enviarIdea');
+  const estado = { pieza: 'anillo', metal: 'amarillo', gema: '#E8F3F5', tipo: 'solitario' };
+  const nombres = { pieza: 'Anillo', metal: 'Oro amarillo', gema: 'Brillante blanco', tipo: 'Solitario' };
+  const inNombre = $('#nombre'), inDetalle = $('#detalle'), inTalla = $('#talla'), btnEnviar = $('#enviarIdea');
   const degradados = {
     amarillo: 'linear-gradient(135deg,#FBEEBA,#E6B95E,#9A7330)', rosa: 'linear-gradient(135deg,#FCE3D6,#E8A98C,#A8644A)',
     plata: 'linear-gradient(135deg,#FFFFFF,#CFD6D8,#7E8A8D)', bano: 'linear-gradient(135deg,#FFF3C4,#EAC26A,#B38A3A)'
@@ -1723,19 +1808,33 @@ body.editando .ed-barra{transform:translateX(-50%)}
   const destacar = el => { el.classList.remove('cambia'); void el.offsetWidth; el.classList.add('cambia'); };
 
   function pintar(cambio) {
-    const conGrabado = estado.pieza !== 'anillo';
+    const esAnillo = estado.pieza === 'anillo';
+    const conGrabado = !esAnillo;
     const nombre = inNombre.value.trim();
+    const talla = inTalla.value.trim();
+    const lblMedida = esAnillo ? 'Talla' : 'Medida';
     $('#fPieza').textContent = nombres.pieza;
     $('#fGrabado').textContent = conGrabado ? (nombre || 'Tu nombre') : '';
     $('#fMetal').textContent = nombres.metal; $('#fMetalM').style.background = degradados[estado.metal];
     $('#fGema').textContent = nombres.gema; $('#fGemaM').style.background = estado.gema;
+    $('#fTipo').textContent = nombres.tipo;
+    $('#fTalla').textContent = talla || 'Por definir';
+    $('#dtTalla').textContent = lblMedida;
     $('#campoNombre').classList.toggle('oculto', !conGrabado);
-    let msg = `Hola Crea tu Joya ✨ Quiero diseñar una pieza:\n• ${nombres.pieza}\n• Metal: ${nombres.metal}\n• Piedra: ${nombres.gema}`;
+    $('#campoTipo').classList.toggle('oculto', !esAnillo);
+    $('#datoTipo').classList.toggle('oculto', !esAnillo);
+    $('#guiaTalla').classList.toggle('oculto', !esAnillo);
+    $('#lblTalla').textContent = esAnillo ? 'Talla del anillo' : 'Medida o largo';
+    inTalla.placeholder = esAnillo ? 'Ej. 7 · 54 mm' : 'Ej. 45 cm';
+    let msg = `Hola Crea tu Joya ✨ Quiero diseñar una pieza:\n• ${nombres.pieza}`;
+    if (esAnillo) msg += `\n• Tipo de anillo: ${nombres.tipo}`;
+    msg += `\n• Metal: ${nombres.metal}\n• Piedra: ${nombres.gema}`;
+    if (talla) msg += `\n• ${lblMedida}: ${talla}`;
     if (conGrabado && nombre) msg += `\n• Grabado: ${nombre}`;
     if (inDetalle.value.trim()) msg += `\n• Detalles: ${inDetalle.value.trim()}`;
     $('#burbuja').textContent = msg;
     btnEnviar.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-    if (cambio) ({ pieza: ['#fPieza', '#fGrabado'], metal: ['#fMetal'], gema: ['#fGema'] }[cambio] || []).forEach(sel => destacar($(sel)));
+    if (cambio) ({ pieza: ['#fPieza', '#fGrabado'], metal: ['#fMetal'], gema: ['#fGema'], tipo: ['#fTipo'], talla: ['#fTalla'] }[cambio] || []).forEach(sel => destacar($(sel)));
   }
 
   $$('.panel [data-grupo]').forEach(grupo => {
@@ -1751,6 +1850,7 @@ body.editando .ed-barra{transform:translateX(-50%)}
   });
   inNombre.addEventListener('input', () => pintar());
   inDetalle.addEventListener('input', () => pintar());
+  inTalla.addEventListener('input', () => pintar('talla'));
   pintar();
 
   /* ---------- Colecciones con fotos reales ---------- */
